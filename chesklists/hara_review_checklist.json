@@ -1,0 +1,358 @@
+{
+  "checklist_id": "ISO26262_HARA_Review",
+  "standard": "ISO 26262-3:2018",
+  "phase": "Concept Phase",
+  "clause": "Clause 6 - HARA",
+  "items": [
+    {
+      "id": "REV_HARA_001",
+      "category": "Hazard Identification",
+      "requirement": "Systematic Hazard Identification Method Used",
+      "description": "A systematic method (e.g., HAZOP, FMEA) shall be used to identify hazards at the vehicle level.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.2"
+    },
+    {
+      "id": "REV_HARA_002",
+      "category": "Hazard Identification",
+      "requirement": "Hazards Derived from Item Definition",
+      "description": "All hazards shall be traceable to malfunctioning behaviors described in the Item Definition.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.3"
+    },
+    {
+      "id": "REV_HARA_003",
+      "category": "Hazard Identification",
+      "requirement": "Unique Hazard Identification",
+      "description": "Each hazard shall have a unique identifier (e.g., HAZ-001, HAZ-002).",
+      "iso_clause": "ISO 26262-8:2018, Clause 6 (Configuration Management)"
+    },
+    {
+      "id": "REV_HARA_004",
+      "category": "Hazard Identification",
+      "requirement": "Function/Item Specified for Each Hazard",
+      "description": "Each hazard shall specify the function or item that malfunctions.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.4"
+    },
+    {
+      "id": "REV_HARA_005",
+      "category": "Hazard Identification",
+      "requirement": "Malfunctioning Behavior Described",
+      "description": "The specific malfunctioning behavior leading to the hazard shall be clearly described.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.4"
+    },
+    {
+      "id": "REV_HARA_006",
+      "category": "Hazard Identification",
+      "requirement": "Hazardous Event at Vehicle Level",
+      "description": "The hazardous event shall be described at the vehicle level (not component level).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.5"
+    },
+    {
+      "id": "REV_HARA_007",
+      "category": "Operational Situations",
+      "requirement": "Operational Situations Defined",
+      "description": "Operational situations (driving scenarios) shall be clearly defined for each hazard.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.2.3"
+    },
+    {
+      "id": "REV_HARA_008",
+      "category": "Operational Situations",
+      "requirement": "Realistic and Specific Scenarios",
+      "description": "Operational situations shall be realistic, specific, and relevant to the hazard (not generic).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.2.4"
+    },
+    {
+      "id": "REV_HARA_009",
+      "category": "Operational Situations",
+      "requirement": "Operational Situations Consider Environmental Factors",
+      "description": "Operational situations shall consider environmental factors (weather, road, visibility, time of day).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.2.5"
+    },
+    {
+      "id": "REV_HARA_010",
+      "category": "Severity Assessment",
+      "requirement": "Severity Classification Provided",
+      "description": "Each hazard shall have a Severity classification (S0, S1, S2, or S3).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4, Table 1"
+    },
+    {
+      "id": "REV_HARA_011",
+      "category": "Severity Assessment",
+      "requirement": "Severity Correctly Classified",
+      "description": "Severity classification shall correctly reflect potential harm per ISO 26262 Table 1 criteria.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4, Table 1"
+    },
+    {
+      "id": "REV_HARA_012",
+      "category": "Severity Assessment",
+      "requirement": "Severity Considers Worst-Case Harm",
+      "description": "Severity shall consider the worst-case reasonable harm in the operational situation.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.3"
+    },
+    {
+      "id": "REV_HARA_013",
+      "category": "Severity Assessment",
+      "requirement": "Severity Rationale Provided",
+      "description": "A clear rationale shall be provided for the assigned Severity level.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.3"
+    },
+    {
+      "id": "REV_HARA_014",
+      "category": "Exposure Assessment",
+      "requirement": "Exposure Classification Provided",
+      "description": "Each hazard shall have an Exposure classification (E0, E1, E2, E3, or E4).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4, Table 2"
+    },
+    {
+      "id": "REV_HARA_015",
+      "category": "Exposure Assessment",
+      "requirement": "Exposure Correctly Classified",
+      "description": "Exposure classification shall correctly reflect probability per ISO 26262 Table 2 criteria.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4, Table 2"
+    },
+    {
+      "id": "REV_HARA_016",
+      "category": "Exposure Assessment",
+      "requirement": "Exposure Considers Operational Situation Frequency",
+      "description": "Exposure shall reflect the frequency and duration of the operational situation.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.4"
+    },
+    {
+      "id": "REV_HARA_017",
+      "category": "Exposure Assessment",
+      "requirement": "Exposure Rationale Provided",
+      "description": "A clear rationale shall be provided for the assigned Exposure level.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.4"
+    },
+    {
+      "id": "REV_HARA_018",
+      "category": "Controllability Assessment",
+      "requirement": "Controllability Classification Provided",
+      "description": "Each hazard shall have a Controllability classification (C0, C1, C2, or C3).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4, Table 3"
+    },
+    {
+      "id": "REV_HARA_019",
+      "category": "Controllability Assessment",
+      "requirement": "Controllability Correctly Classified",
+      "description": "Controllability classification shall correctly reflect driver capability per ISO 26262 Table 3.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4, Table 3"
+    },
+    {
+      "id": "REV_HARA_020",
+      "category": "Controllability Assessment",
+      "requirement": "Controllability Considers Operational Context",
+      "description": "Controllability shall consider the operational situation context (speed, visibility, road conditions).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.5"
+    },
+    {
+      "id": "REV_HARA_021",
+      "category": "Controllability Assessment",
+      "requirement": "Controllability Considers Average Driver",
+      "description": "Controllability shall be assessed for an average driver (not expert drivers).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.5"
+    },
+    {
+      "id": "REV_HARA_022",
+      "category": "Controllability Assessment",
+      "requirement": "Controllability Rationale Provided",
+      "description": "A clear rationale shall be provided for the assigned Controllability level.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.5"
+    },
+    {
+      "id": "REV_HARA_023",
+      "category": "ASIL Determination",
+      "requirement": "ASIL Calculated for Each Hazard",
+      "description": "An ASIL level (QM, A, B, C, or D) shall be determined for each hazard.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.5"
+    },
+    {
+      "id": "REV_HARA_024",
+      "category": "ASIL Determination",
+      "requirement": "ASIL Correctly Calculated per Table 4",
+      "description": "ASIL shall be correctly derived from S, E, C using ISO 26262-3 Table 4 (ASIL determination matrix).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.5, Table 4"
+    },
+    {
+      "id": "REV_HARA_025",
+      "category": "ASIL Determination",
+      "requirement": "E4 Mapped to E3 for ASIL Calculation",
+      "description": "If Exposure is E4, it shall be mapped to E3 for ASIL calculation per ISO 26262 guidance.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.4.4 Note"
+    },
+    {
+      "id": "REV_HARA_026",
+      "category": "ASIL Determination",
+      "requirement": "No Arbitrary ASIL Upgrades",
+      "description": "ASIL shall not be arbitrarily upgraded beyond what Table 4 determines (unless justified).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.5.2"
+    },
+    {
+      "id": "REV_HARA_027",
+      "category": "Safety Goals",
+      "requirement": "Safety Goal Defined for Each ASIL Hazard",
+      "description": "A safety goal shall be defined for each hazard with ASIL A, B, C, or D.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.2"
+    },
+    {
+      "id": "REV_HARA_028",
+      "category": "Safety Goals",
+      "requirement": "Safety Goal is Result-Oriented",
+      "description": "Safety goal shall describe WHAT to achieve (result), not HOW to achieve it (implementation).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.3"
+    },
+    {
+      "id": "REV_HARA_029",
+      "category": "Safety Goals",
+      "requirement": "Safety Goal at Vehicle Level",
+      "description": "Safety goal shall be formulated at vehicle/item level, not component level.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.3"
+    },
+    {
+      "id": "REV_HARA_030",
+      "category": "Safety Goals",
+      "requirement": "Safety Goal Addresses the Hazardous Event",
+      "description": "Safety goal shall directly address preventing/mitigating the identified hazardous event.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.3"
+    },
+    {
+      "id": "REV_HARA_031",
+      "category": "Safety Goals",
+      "requirement": "Safety Goal Includes ASIL Designation",
+      "description": "Safety goal shall include the ASIL level (e.g., 'ASIL D').",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.4"
+    },
+    {
+      "id": "REV_HARA_032",
+      "category": "Safety Goals",
+      "requirement": "Safety Goal Uses Appropriate Language",
+      "description": "Safety goal shall use risk-reduction language (avoid, prevent, ensure, maintain, mitigate).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.3"
+    },
+    {
+      "id": "REV_HARA_033",
+      "category": "Safe State & FTTI",
+      "requirement": "Safe State Defined for ASIL Hazards",
+      "description": "A safe state shall be defined for each ASIL A/B/C/D hazard where applicable.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.5"
+    },
+    {
+      "id": "REV_HARA_034",
+      "category": "Safe State & FTTI",
+      "requirement": "Safe State is Specific and Measurable",
+      "description": "Safe state shall be specific, measurable, and verifiable (not vague).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.5"
+    },
+    {
+      "id": "REV_HARA_035",
+      "category": "Safe State & FTTI",
+      "requirement": "FTTI Specified for Time-Critical Hazards",
+      "description": "Fault-Tolerant Time Interval (FTTI) shall be specified for time-critical hazards.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.6"
+    },
+    {
+      "id": "REV_HARA_036",
+      "category": "Safe State & FTTI",
+      "requirement": "FTTI Justified and Realistic",
+      "description": "FTTI shall be justified based on hazard progression dynamics and feasibility.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.6"
+    },
+    {
+      "id": "REV_HARA_037",
+      "category": "Safe State & FTTI",
+      "requirement": "FTTI Appropriate for ASIL Level",
+      "description": "FTTI shall be appropriate for the ASIL level (shorter for ASIL D, longer for ASIL A/B).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.6"
+    },
+    {
+      "id": "REV_HARA_038",
+      "category": "Documentation Quality",
+      "requirement": "HARA Table Completeness",
+      "description": "All required columns shall be populated for each hazard (no missing critical data).",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.7"
+    },
+    {
+      "id": "REV_HARA_039",
+      "category": "Documentation Quality",
+      "requirement": "Clear and Unambiguous Descriptions",
+      "description": "All descriptions (malfunction, hazardous event, safety goal) shall be clear and unambiguous.",
+      "iso_clause": "ISO 26262-8:2018, Clause 6"
+    },
+    {
+      "id": "REV_HARA_040",
+      "category": "Documentation Quality",
+      "requirement": "Consistent Terminology",
+      "description": "Terminology shall be consistent throughout the HARA (same terms for same concepts).",
+      "iso_clause": "ISO 26262-8:2018, Clause 6"
+    },
+    {
+      "id": "REV_HARA_041",
+      "category": "Documentation Quality",
+      "requirement": "Version Control Applied",
+      "description": "Version control shall be applied to the HARA document (version number, date).",
+      "iso_clause": "ISO 26262-8:2018, Clause 6.4.4"
+    },
+    {
+      "id": "REV_HARA_042",
+      "category": "Traceability",
+      "requirement": "Traceability to Item Definition",
+      "description": "Hazards shall be traceable to functions/malfunctions described in the Item Definition.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.3"
+    },
+    {
+      "id": "REV_HARA_043",
+      "category": "Traceability",
+      "requirement": "Traceability to Safety Goals",
+      "description": "Each ASIL hazard shall be linked to at least one safety goal.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.6.2"
+    },
+    {
+      "id": "REV_HARA_044",
+      "category": "Traceability",
+      "requirement": "Unique and Consistent IDs",
+      "description": "Hazard IDs shall be unique and used consistently across related documents.",
+      "iso_clause": "ISO 26262-8:2018, Clause 6.4.3"
+    },
+    {
+      "id": "REV_HARA_045",
+      "category": "Completeness",
+      "requirement": "All Item Functions Analyzed",
+      "description": "All safety-relevant functions from the Item Definition shall be analyzed for hazards.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.2"
+    },
+    {
+      "id": "REV_HARA_046",
+      "category": "Completeness",
+      "requirement": "Foreseeable Misuse Considered",
+      "description": "Foreseeable misuse scenarios shall be considered in hazard identification.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.3.6"
+    },
+    {
+      "id": "REV_HARA_047",
+      "category": "Completeness",
+      "requirement": "Multiple Operational Situations Analyzed",
+      "description": "Multiple operational situations shall be analyzed where a hazard can occur in different contexts.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.2.6"
+    },
+    {
+      "id": "REV_HARA_048",
+      "category": "Review and Approval",
+      "requirement": "Formal Review Conducted",
+      "description": "The HARA shall undergo formal review by qualified personnel.",
+      "iso_clause": "ISO 26262-3:2018, Clause 6.4.7.2"
+    },
+    {
+      "id": "REV_HARA_049",
+      "category": "Review and Approval",
+      "requirement": "Review Minutes Documented",
+      "description": "Review findings, action items, and resolutions shall be documented.",
+      "iso_clause": "ISO 26262-8:2018, Clause 6.4.6"
+    },
+    {
+      "id": "REV_HARA_050",
+      "category": "Review and Approval",
+      "requirement": "Approvals Obtained",
+      "description": "Necessary approvals (Safety Manager, Project Manager) shall be documented.",
+      "iso_clause": "ISO 26262-8:2018, Clause 6.4.6"
+    }
+  ]
+}

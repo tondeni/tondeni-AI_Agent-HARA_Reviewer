@@ -1,0 +1,10 @@
+{
+  "name": "[Kineton] ISO 26262 HARA Reviewer",
+  "version": "0.0.1",
+  "description": "A plugin that enables AI agents to review HARA work products against ISO 26262-3 Clause 6 compliance checklist and generate review reports",
+  "author_name": "Tonino De Nigris",
+  "author_url": "https://github.com/tondeni",
+  "plugin_url": "https://github.com/tondeni/AI_Agent-HARA_Reviewer",
+  "tags": "ISO26262, FuSa, Functional Safety, HARA",
+  "thumb": "https://github.com/tondeni/AI_Agent-HARA_Reviewer/blob/master/assets/FuSa_AI_Agent_Plugin_logo.png?raw=true"
+}
