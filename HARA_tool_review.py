@@ -1,4 +1,4 @@
-# tool_review.py - HARA Review Tool
+# tool_review.py - HARA Review Tool (FIXED)
 from cat.mad_hatter.decorators import tool
 import os
 import json
@@ -21,80 +21,114 @@ except ImportError:
     log.warning("PyPDF2 not available - PDF file reading will be disabled")
 
 
-@tool(return_direct=True)
-def generate_hara_review_template(tool_input, cat):
-    """
-    Generate a blank ISO 26262 HARA Review template with all checklist items.
-    Creates both Word (.docx) and Excel (.xlsx) templates with empty status/comment/hint fields.
+@tool(
+    return_direct=True,
+    examples=[
+        "generate hara review template",
+        "create hara review checklist",
+        "make blank hara review"
+    ]
+)
+def get_hara_review_template(tool_input, cat):
+    """ Generate a blank ISO 26262 HARA Review template with all checklist items.
+    Creates both Word (.docx) and Excel (.xlsx) templates with empty status/comment/hint fields..
+    Input: not required.
+    Returns template with all checklist items and empty assessment fields."""
     
-    Use this tool when user asks:
-    - "Generate HARA review template"
-    - "Create HARA review checklist"
-    - "Make empty HARA review"
+    log.info("🔧 TOOL CALLED: get_hara_review_template")
     
-    Args:
-        tool_input: Not used
-        cat: Cheshire Cat instance
-    
-    Returns:
-        Template review content (formatter will create files)
-    """
-    
-    print("✅ TOOL CALLED: generate_hara_review_template")
-    
-    # Load complete checklist structure
+    # FIX: Define plugin_folder
     plugin_folder = os.path.dirname(__file__)
-    checklist = load_hara_checklist(plugin_folder)
     
-    # Create template entries for ALL checklist items with empty fields
-    template_reviews = []
-    
-    for item in checklist.get("items", []):
-        template_reviews.append({
-            'id': item['id'],
-            'category': item['category'],
-            'requirement': item['requirement'],
-            'description': item['description'],
-            'status': '',  # Empty - to be filled by reviewer
-            'comment': '',  # Empty - to be filled by reviewer
-            'hint_for_improvement': ''  # Empty - to be filled by reviewer
-        })
-    
-    # Format as the parser expects
-    template_content = "ISO 26262-3 - HARA Review Template\n\n"
-    template_content += f"Total checklist items: {len(template_reviews)}\n\n"
-    
-    for review in template_reviews:
-        template_content += f"""**ID:** {review['id']}
-**Category:** {review['category']}
-**Requirement:** {review['requirement']}
-**Description:** {review['description']}
-**Status:** {review['status']}
-**Comment:** {review['comment']}
-**Hint for improvement:** {review['hint_for_improvement']}
+    # Load checklist with error handling
+    try:
+        checklist = load_hara_checklist(plugin_folder)
+        
+        # FIX: Extract items from checklist (adjust key based on your JSON structure)
+        # Assuming your JSON has structure: {"items": [...]} or {"checklist": [...]}
+        if isinstance(checklist, dict):
+            items = checklist.get('items', checklist.get('checklist', []))
+        else:
+            return checklist  # Return error message if checklist is not a dict
+            
+        log.info(f"✅ Loaded checklist with {len(items)} items")
+        
+    except FileNotFoundError:
+        return """❌ **Checklist Not Found**
 
-"""
+The review checklist file is missing.
+
+**Check:**
+- File exists: `checklists/hara_review_checklist.json`
+- Plugin correctly installed
+- File permissions correct
+
+Contact plugin maintainer if issue persists."""
+    except ValueError as e:
+        return f"""❌ **Checklist Corrupted**: {e}"""
+    except Exception as e:
+        return f"""❌ **Error Loading Checklist**: {str(e)}"""
     
-    # Set working memory flags for formatter
+    # Enhanced template with instructions
+    template_lines = [
+        "# ISO 26262-3 - HARA Review Template",
+        f"*Generated: {datetime.now().strftime('%Y-%m-%d')}*",
+        f"*Total Items: {len(items)}*",
+        "",
+        "**Instructions:**",
+        "- Status: Pass / Fail / Partial Pass / Not Applicable",
+        "- Provide detailed Comment with evidence",
+        "- Add improvement hints for failures",
+        "",
+        "---",
+        ""
+    ]
+    
+    for item in items:
+        template_lines.extend([
+            f"**ID:** {item.get('id', 'N/A')}",
+            f"**Category:** {item.get('category', 'N/A')}",
+            f"**Requirement:** {item.get('requirement', 'N/A')}",
+            f"**Description:** {item.get('description', 'N/A')}",
+            f"**ISO Clause:** {item.get('iso_clause', 'N/A')}",
+            "**Status:** ",
+            "**Comment:** ",
+            "**Hint for improvement:** ",
+            "",
+            "---",
+            ""
+        ])
+    
+    template_content = "\n".join(template_lines)
+    
+    # Enhanced working memory
     cat.working_memory["document_type"] = "hara_review"
-    cat.working_memory["reviewed_item"] = "Template - HARA Review"
     cat.working_memory["is_template"] = True
+    cat.working_memory["review_date"] = datetime.now().strftime('%Y-%m-%d')
+    
+    log.info(f"✅ Template generated: {len(template_content)} chars")
     
     return template_content
 
 
-@tool(return_direct=True)
+@tool(
+    return_direct=True,
+    examples=[
+        "review the hara",
+        "check hara compliance",
+        "review hara with checklist",
+        "review the hara with checklist review",
+        "analyze hara document",
+        "assess hara against iso 26262",
+        "evaluate hara checklist"
+    ]
+)
 def review_hara(tool_input, cat):
     """
     Review the HARA (Hazard Analysis and Risk Assessment) against ISO 26262-3 compliance checklist.
     
     This tool loads the HARA from the plugin folder and provides assessment results 
     with specific suggestions for improvement.
-    
-    Use this tool when user asks:
-    - "Review the HARA"
-    - "Check HARA compliance"
-    - "Review HARA with checklist"
     
     Args:
         tool_input: Input from the user (not used in this tool)
@@ -104,7 +138,7 @@ def review_hara(tool_input, cat):
         Assessment results with compliance score and improvement suggestions
     """
 
-    print("✅ TOOL CALLED: review_hara")
+    log.info("✅ TOOL CALLED: review_hara")
  
     # Get the plugin's root folder path
     plugin_folder = os.path.dirname(__file__)
@@ -115,7 +149,25 @@ def review_hara(tool_input, cat):
         return "❌ Error: hara_to_review folder not found."
     
     # Step 1: Load checklist from JSON file
-    checklist = load_hara_checklist(plugin_folder)
+    try:
+        checklist = load_hara_checklist(plugin_folder)
+        
+        # FIX: Verify checklist is actually a dict
+        if not isinstance(checklist, dict):
+            return f"❌ Error loading checklist: {checklist}"
+            
+        log.info("✅ Checklist loaded successfully")
+        
+    except Exception as e:
+        log.error(f"Error loading checklist: {e}")
+        return f"""❌ **Error Loading Checklist**
+
+{str(e)}
+
+**Please check:**
+- Checklist file exists in `checklists/hara_review_checklist.json`
+- JSON format is valid
+- File permissions are correct"""
 
     # Step 2: Load the actual HARA content
     hara_content = load_hara_content(plugin_folder)
@@ -141,12 +193,28 @@ The HARA table should contain columns:
 - Safe State, FTTI (optional)
 """
     
+    # CRITICAL FIX: Set working memory BEFORE generating review
+    cat.working_memory["document_type"] = "hara_review"
+    cat.working_memory["reviewed_item"] = "HARA"
+    cat.working_memory["review_type"] = "HARA_COMPLIANCE"  # Add explicit marker
+    
+    log.info("🔍 Working memory set: document_type=hara_review, review_type=HARA_COMPLIANCE")
+    
     # Step 3: Generate the review
     response = generate_hara_review(hara_content, checklist, cat)
+    
+    # Add clear marker to the response content for detection
+    response_with_marker = f"""# HARA COMPLIANCE REVIEW REPORT
+*Document Type: HARA Review per ISO 26262-3*
+*Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}*
 
-    cat.working_memory["document_type"] = "hara_review"
-    cat.working_memory["reviewed_item"] = "HARA under review"
-    return response 
+---
+
+{response}"""
+    
+    log.info("✅ HARA review completed with markers")
+    
+    return response_with_marker
 
 
 def generate_hara_review(hara_content, checklist, cat):
@@ -162,7 +230,11 @@ def generate_hara_review(hara_content, checklist, cat):
         str: Formatted review results
     """
     
-    checklist_json = json.dumps(checklist, indent=2)
+    try:
+        checklist_json = json.dumps(checklist, indent=2)
+    except Exception as e:
+        log.error(f"Error serializing checklist: {e}")
+        return f"❌ Error processing checklist: {str(e)}"
     
     prompt = f"""You are a Functional Safety expert reviewing a HARA (Hazard Analysis and Risk Assessment) according to ISO 26262-3:2018 Clause 6.
 
@@ -199,7 +271,7 @@ For each checklist item, provide:
 **Comment:** [Your detailed assessment with specific evidence]  
 **Hint for improvement:** [Actionable suggestion for Fail/Partial Pass, or "N/A" for Pass]
 
-After each item, insert a blank line or separator.
+After each checklist item, insert a separator.
 
 **Begin your review now:**
 """
@@ -216,14 +288,28 @@ def load_hara_checklist(plugin_folder):
         
     Returns:
         dict: Parsed checklist data
+        
+    Raises:
+        FileNotFoundError: If checklist file doesn't exist
+        json.JSONDecodeError: If JSON is invalid
     """
     checklist_path = os.path.join(plugin_folder, "checklists", "hara_review_checklist.json")
 
+    # FIX: Always raise exceptions, don't return error strings
     try:
         with open(checklist_path, "r", encoding='utf-8') as f:
-            return json.load(f)
+            data = json.load(f)
+            log.info(f"✅ Checklist loaded from {checklist_path}")
+            return data
+            
     except FileNotFoundError:
-        raise FileNotFoundError(f"Checklist file not found at {checklist_path}")
+        log.error(f"Checklist not found: {checklist_path}")
+        raise FileNotFoundError(f"Checklist file not found at: {checklist_path}")
+        
+    except json.JSONDecodeError as e:
+        log.error(f"Invalid JSON in checklist: {e}")
+        raise ValueError(f"Invalid JSON format in checklist: {str(e)}")
+        
     except Exception as e:
         log.error(f"Error loading checklist: {e}")
         raise
@@ -238,7 +324,7 @@ def load_hara_content(plugin_folder):
         plugin_folder (str): Path to plugin root folder
         
     Returns:
-        str: HARA content as text
+        str: HARA content as text, or None if no file found
     """
     hara_folder = os.path.join(plugin_folder, "hara_to_review")
     
